@@ -46,6 +46,7 @@ func AuthMiddleware(next http.Handler) http.Handler {
 		// Remove "Bearer " prefix if present
 		apiKey = strings.TrimPrefix(apiKey, "Bearer ")
 
+		// TODO: Get the Users from DB. Right now its dummy
 		user, exists := dummyUsers[apiKey]
 		if !exists {
 			http.Error(w, `{"error":"Invalid API key"}`, http.StatusUnauthorized)
